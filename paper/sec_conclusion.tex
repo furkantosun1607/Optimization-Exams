@@ -1,6 +1,8 @@
 \section{Conclusion and Limitations}
 We modeled the departmental final-exam problem as a binary program with multi-room splitting and lab-only exams. We then solved it by decomposition: an exact dynamic program assigns the rooms of each period inside a coloring search. This made SA fast (under one second) and the best method on all 16 instances, at \SAgainZero\% below the greedy start at $\rho=0$. The monolithic MILP rarely improved its warm start. Its LP bound is provably zero (Proposition~2), so neither longer runs nor warm starts give an optimality certificate. Sensitivity experiments show that SA quality saturates at about 20\,000 iterations, $p_0=0.5$ is a robust choice, and move and swap neighbourhoods are complementary.
 
+A minimax variant of SA reaches the combinatorial lower bound for the worst cohort (Proposition~3) on every seed with $\lambda\ge16$. It costs \MMPrise\% more total stress, which makes the price of fairness explicit.
+
 \textbf{Limitations.} Enrolments are assumed equal ($n_e=100$) and retakes are synthetic. The results come from one department and do not generalize. Optimality is unknown. Invigilators are not modeled.
 
 \textbf{Future work.} We plan to use real enrolment data, test formulations with non-trivial bounds (day-pattern or column-generation models), study minimal-change rescheduling when a room closes, and analyse fairness of the per-student load.
