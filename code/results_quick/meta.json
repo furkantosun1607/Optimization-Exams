@@ -1,0 +1,21 @@
+{
+  "python": "3.13.3",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "os": "Windows-11-10.0.26300-SP0",
+  "rhos": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "inst_seeds": [
+    0
+  ],
+  "sa_seeds": [
+    0,
+    1,
+    2
+  ],
+  "sa_iters": 2000,
+  "milp_time_limit": 20
+}

@@ -1,0 +1,20 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite}
+\input{figures/numbers.tex}
+\begin{document}
+\title{Exam Room--Date--Time-Slot Optimization for a Computer Engineering Department: MILP, Constructive and Annealing Approaches}
+\author{\IEEEauthorblockN{Furkan [Surname]}\IEEEauthorblockA{Dept. of Computer Engineering, Akdeniz University, Antalya, Turkey}}
+\maketitle
+
+\begin{abstract}
+Final-exam timetabling assigns every exam to a period and to enough rooms so that no student sits two exams at once and exams are spread out. We model the Fall 2026 final-exam problem of the Akdeniz University Computer Engineering department (30 exams, 12 rooms with 40--45 effective exam seats, 36 periods over nine working days) as a binary integer program with multi-room splitting, laboratory-only exams and the Carter proximity penalty. Conflicts follow curricular rules (same year level, shared elective pool), giving a graph with 139 edges and clique number 12; retake students between adjacent years are generated with a seeded generator at rates $\rho\in\{0,5,10,20\}\%$. We compare a DSATUR-style constructive heuristic, simulated annealing (SA) over feasible timetables with exact per-period room assignment, and a warm-started MILP solved by HiGHS whose room feasibility is enforced by lazy no-good cuts. An independent validator re-checks every schedule. SA reduced the normalized proximity penalty of the greedy start by \SAgainZero\% at $\rho=0$ within seconds, whereas the MILP did not improve the warm start within its time limit and its dual bound remained at \MilpMaxBound, reflecting the weak LP relaxation of proximity linearizations. The departmental draft contains a real elective-pool conflict that all optimized schedules avoid. We discuss the consequences of the uniform enrolment assumption and the limits of the reported bounds.
+\end{abstract}
+\begin{IEEEkeywords}
+examination timetabling, integer programming, simulated annealing, graph coloring, HiGHS
+\end{IEEEkeywords}
+
+\input{sec_intro_model.tex}
+\input{sec_method.tex}
+\input{sec_results.tex}
+\input{refs.tex}
+\end{document}

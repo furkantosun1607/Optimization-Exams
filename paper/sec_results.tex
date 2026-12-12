@@ -1,0 +1,19 @@
+\section{Results and Discussion}
+\begin{table}[t]\centering\caption{Feasible runs: mean/min $P/|U|$, same-day conflict pairs, empty seats $W$, time (s).}\label{tab:res}
+\setlength{\tabcolsep}{3pt}
+\input{figures/results_table.tex}
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/penalty_vs_rho.pdf}\caption{Normalized proximity penalty versus retake rate (mean $\pm$ std).}\label{fig:rho}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/sa_convergence.pdf}\caption{SA best-so-far penalty per seed at $\rho=0$; dashed: MILP incumbent.}\label{fig:sa}\end{figure}
+
+Table~\ref{tab:res} and Fig.~\ref{fig:rho} show that all methods returned validated feasible schedules on every instance. SA was best on every $\rho$, improving the greedy start by \SAgainZero\% at $\rho=0$, with most of the improvement in the first second (Fig.~\ref{fig:sa}). The warm-started MILP did not improve the incumbent within its limit, and both its dual bound and the LP bound stayed at \MilpMaxBound. The cause is structural: fractional $x$ can spread each exam over many periods so that every $z$ is zero, a known weakness of proximity linearizations. No result can therefore be certified optimal, and the gap is uninformative; we report penalties, not gaps.
+
+The draft scores $P/|U|=\DraftP$ but has \DraftViol{} hard violations under our assumptions. One is the real elective-pool conflict (CSE~341/CSE~409); the others are capacity violations caused only by the uniform $n_e=100$ assumption, since electives held in one or two rooms clearly have fewer students. The draft penalty is therefore not comparable with ours; we use the draft only to show that the conflict is avoided.
+
+Increasing $\rho$ adds cross-year edges (139 to about 200) and raises the penalty of all methods, yet feasibility was never lost: room capacity (at most four exams and at most one lab-only exam per period), not conflicts, is the binding resource.
+
+\section{Conclusion and Limitations}
+An exact per-period room assignment inside a coloring search made SA fast and effective on the departmental problem, while the monolithic MILP gave neither an improvement nor a useful bound. Limitations: enrolments are assumed equal ($n_e=100$) and retakes are synthetic; results come from one department and do not generalize; the MILP bound is weak, so optimality is unknown; invigilators are not modeled. Future work: real enrolment data, clique or column-generation formulations with stronger bounds, and minimal-change rescheduling.
+
+\section*{AI Use Declaration}
+An AI coding assistant helped write code, tests and draft text. All results were produced by the submitted code; the author checked the model, code and text.

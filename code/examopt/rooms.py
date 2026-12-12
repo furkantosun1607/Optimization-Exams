@@ -16,39 +16,60 @@ def min_rooms(inst: Instance, e: str) -> int:
     return len(caps) + 1  # cannot be seated at all
 
 
-def _options(inst: Instance, e: str, free: frozenset) -> list[tuple[int, tuple[str, ...]]]:
-    allowed = [r for r in inst.allowed_rooms(e) if r in free]
+def _types(inst: Instance):
+    """Group interchangeable rooms by (capacity, is_lab)."""
+    g: dict[tuple[int, bool], list[str]] = {}
+    for r in sorted(inst.rooms):
+        g.setdefault((inst.rooms[r], r in LABS), []).append(r)
+    keys = sorted(g)
+    return keys, [g[k] for k in keys]
+
+
+def _count_options(inst: Instance, e: str, keys, avail) -> list[tuple[int, tuple[int, ...]]]:
+    """Minimal room-count vectors per type covering n_e (exact, independent of names)."""
+    ranges = [range(a + 1) if (k[1] or not inst.lab_only[e]) else range(1) for k, a in zip(keys, avail)]
     opts = []
-    for k in range(1, min(len(allowed), 5) + 1):
-        for c in itertools.combinations(allowed, k):
-            cap = sum(inst.rooms[r] for r in c)
-            # keep only minimal covers (dropping any room breaks capacity)
-            if cap >= inst.n[e] and all(cap - inst.rooms[r] < inst.n[e] for r in c):
-                opts.append((cap, c))
+    for v in itertools.product(*ranges):
+        cap = sum(c * k[0] for c, k in zip(v, keys))
+        if cap >= inst.n[e] and all(cap - k[0] < inst.n[e] for c, k in zip(v, keys) if c):
+            opts.append((cap, v))
     opts.sort()
     return opts
 
 
 def assign_rooms(inst: Instance, exams: list[str]) -> dict[str, list[str]] | None:
-    """Return {exam: rooms} minimising total reserved capacity, or None if infeasible."""
+    """Return {exam: rooms} minimising total reserved capacity, or None if infeasible.
+
+    Exact dynamic programme over remaining room counts per type.
+    """
     exams = sorted(exams, key=lambda e: (not inst.lab_only[e], -inst.n[e], e))
-    best: list = [None, float("inf")]
-    need = [inst.n[e] for e in exams]
+    keys, names = _types(inst)
+    full = tuple(len(n) for n in names)
+    memo: dict = {}
 
-    def dfs(i: int, free: frozenset, acc: dict, cost: int) -> None:
-        if cost + sum(need[i:]) >= best[1]:
-            return
+    def dp(i: int, avail: tuple) -> tuple[float, tuple]:
         if i == len(exams):
-            best[0], best[1] = {k: list(v) for k, v in acc.items()}, cost
-            return
-        e = exams[i]
-        for cap, c in _options(inst, e, free):
-            acc[e] = c
-            dfs(i + 1, free - set(c), acc, cost + cap)
-            del acc[e]
+            return 0, ()
+        key = (i, avail)
+        if key not in memo:
+            best: tuple[float, tuple] = (float("inf"), ())
+            for cap, v in _count_options(inst, exams[i], keys, avail):
+                if cap + sum(inst.n[e] for e in exams[i + 1:]) >= best[0]:
+                    break
+                rest, ch = dp(i + 1, tuple(a - c for a, c in zip(avail, v)))
+                if cap + rest < best[0]:
+                    best = (cap + rest, (v,) + ch)
+            memo[key] = best
+        return memo[key]
 
-    dfs(0, frozenset(inst.rooms), {}, 0)
-    return best[0]
+    cost, choice = dp(0, full)
+    if cost == float("inf"):
+        return None
+    pools = [list(n) for n in names]
+    out = {}
+    for e, v in zip(exams, choice):
+        out[e] = [pools[k].pop(0) for k, c in enumerate(v) for _ in range(c)]
+    return out
 
 
 class RoomOracle:

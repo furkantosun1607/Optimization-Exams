@@ -1,0 +1,13 @@
+\section{Method}
+\textbf{Decomposition.} Rooms of the same type (capacity, lab or not) are interchangeable, so the room decision of a period depends only on which exams share it. We solve it exactly by dynamic programming over remaining room counts per type, minimizing reserved seats, and memoize the result by exam set. The time decision becomes a coloring problem with a room-feasibility oracle.
+
+\textbf{Greedy (DSATUR).} Exams are ordered by saturation, degree and size; each is placed in the conflict-free, room-feasible period of least added penalty.
+
+\textbf{SA.} Starting from the greedy timetable, SA uses move and swap neighborhoods; only conflict-free, room-feasible neighbors are evaluated, with incremental $\Delta P$. The initial temperature is set from pilot moves so that a median uphill move is accepted with probability 0.5; geometric cooling ends at $10^{-3}\tau_0$. The best feasible state is returned.
+
+\textbf{MILP.} The period model has \MilpVars{} variables and \MilpCons{} constraints. Room feasibility is approximated by aggregated room-count and seat rows per period and enforced exactly by lazy no-good cuts $\sum_{e\in S}x_{et}\le|S|-1$ for room-infeasible sets $S$. HiGHS~\cite{huangfu2018} is warm-started with the greedy schedule, so a feasible incumbent always exists.
+
+\textbf{Validation.} An independent validator recomputes every hard constraint and score from the final exam--period--room assignment only.
+
+\section{Experimental Setup}
+We use $\rho\in\{0,5,10,20\}\%$ with five instance seeds per $\rho>0$ (one instance at $\rho=0$), 16 instances in total. SA runs 20\,000 iterations with 10 seeds per instance; the MILP has a 60\,s limit; the LP relaxation of the same model gives a separate bound. All runs use one thread on an AMD Ryzen~5 5600H with 14\,GB RAM, Python 3.13, SciPy 1.15 and highspy. The departmental draft is the baseline. All numbers are produced by \texttt{run\_experiments.py} and \texttt{make\_paper\_assets.py}.
