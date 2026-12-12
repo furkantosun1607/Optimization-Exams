@@ -24,6 +24,22 @@ def cohort_penalties(inst: Instance, per: dict[str, int]) -> tuple[int, list[int
     return total, py
 
 
+def cohort_decomposition(inst: Instance, per: dict[str, int]) -> tuple[list[int], int]:
+    """Split P into same-year parts P_1..P_4 and the cross-year part P_X (raw units).
+
+    P_X collects pairs of different years: cross-year elective-pool pairs (years 3-4)
+    and retake pairs. P = sum(P_y) + P_X exactly.
+    """
+    py, px = [0, 0, 0, 0], 0
+    for (i, j), k in inst.K.items():
+        c = k * carter_h(abs(per[i] - per[j]))
+        if inst.year[i] == inst.year[j]:
+            py[inst.year[i] - 1] += c
+        else:
+            px += c
+    return py, px
+
+
 def cohort_lower_bound(n: int, n_periods: int) -> int:
     """Min of sum_k h(g_k) over gaps g_1..g_{n-1} >= 1 with sum g <= n_periods-1 (per student).
 

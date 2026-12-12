@@ -27,6 +27,13 @@ Retakes raise the edge count from 139 to about 200 (Table~\ref{tab:inst}) and th
 \subsection{Who carries the stress? Cohort-level fairness}
 \begin{figure*}[t]\centering\includegraphics[width=.8\textwidth]{figures/fairness.pdf}\caption{Per-cohort proximity penalty $P_y$ (per student) and mean gap between a cohort's exams, $\rho=0$.}\label{fig:fair}\end{figure*}
 \begin{table}[t]\centering\caption{Cohort load ($\rho=0$): maximum exams per day, minimum period gap, back-to-back pairs (b2b), mean day gap and cohort penalty $P_y$.}\label{tab:fair}\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/fairness_table.tex}\end{table}
+\textbf{Definition.} Let $y(e)$ be the year of exam $e$ and $c_{ij}=K_{ij}h(|t_i-t_j|)$. Then
+\begin{equation}
+P=\sum_{y=1}^{4}P_y+P_X,\quad P_y=\!\!\sum_{i<j:\,y(i)=y(j)=y}\!\! c_{ij},\quad P_X=\!\!\sum_{i<j:\,y(i)\ne y(j)}\!\! c_{ij}.
+\end{equation}
+$P_X$ holds the cross-year pairs: elective-pool pairs between years 3 and 4 and, for $\rho>0$, retake pairs. These are \emph{not} assigned to any cohort. Per-student values divide $P_y$ by the cohort size 100. Table~\ref{tab:decomp} shows the full split; $P_X$ is \PXDraft{} for the draft, \PXGreedy{} for Greedy and \PXSA{} for SA (units of 100).
+\begin{table}[t]\centering\caption{Decomposition $P=\sum_yP_y+P_X$ ($\rho=0$, raw $P/100$).}\label{tab:decomp}\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/decomp_table.tex}\end{table}
+
 The objective $P$ sums stress over all students, so it can hide how the stress is shared out. Table~\ref{tab:fair} and Fig.~\ref{fig:fair} break $P$ down by cohort. In every schedule the fourth-year cohort carries most of the penalty. It has 11 exams, and 8 of them are electives that conflict with each other, in only 9 days, so some same-day pairs are unavoidable. The draft gives this cohort $P_4=\DraftworstCohort$ and contains \DraftbackTotal{} back-to-back pair. The best SA timetable cuts the worst cohort to $P_{\SAworstYear}=\SAworstCohort$ and has \SAbackTotal{} back-to-back pairs. The decomposition also shows a trade-off. SA lowers the total partly by moving stress onto year~3: its $P_3$ is higher than Greedy's, even though its overall $P$ is lower. Minimizing the sum does not mean minimizing the maximum.
 
 \subsection{Minimax fairness: optimizing the worst cohort}
@@ -38,6 +45,10 @@ We therefore replace the objective with $f_\lambda=\lambda\max_y P_y+P$ and keep
 \begin{table}[t]\centering\caption{Minimax SA ($\rho=0$, mean of 10 seeds): total and per-cohort penalties (per student) and same-day pairs.}\label{tab:mm}\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/fair_table.tex}\end{table}
 
 Table~\ref{tab:mm} and Fig.~\ref{fig:pareto} show a clear trade-off. Raising $\lambda$ lowers the mean worst-cohort penalty from \MMbaseMax{} to \MMfairMax{} (\MMmaxDrop\%) and raises the total from \MMbaseP{} to \MMfairP{} (+\MMPrise\%). For $\lambda\ge16$, \HitFair{}/10 seeds reach the lower bound of Proposition~3, against \HitBase{}/10 for $\lambda=0$. On this instance, then, fairness-aware SA attains a \emph{provably optimal} worst-cohort penalty. This is the only optimality certificate in the study, and it comes from a combinatorial argument, not from the MILP bound. The extra total stress lands on year~3, whose penalty grows while the bound for year~4 is met. A planner can read the price of fairness directly from Fig.~\ref{fig:pareto}.
+
+\subsection{Ordinal versus wall-clock spacing}
+Carter's $\delta$ ignores nights, weekends and unequal slot gaps. We therefore rescore each timetable by real rest $r_{ij}$: hours from the end of the earlier exam (60\,min) to the start of the later one, using the true slot times (Friday 14:30 included). Table~\ref{tab:wall} reports student pairs with $r<1$\,h and $r<24$\,h, the share of $P$ produced by pairs that in fact have at least 24\,h of rest, and pairs with $\delta\le2$ across the weekend ($r\ge48$\,h). About \FarSA\% of SA's $P$ (\FarDraft\% for the draft) comes from pairs with at least a full day of rest, so $P$ overstates stress there. The ranking of the methods does not change, though: SA also has the fewest pairs under 24\,h, and only the draft has pairs with under one hour of rest. A time-aware cost $h(r_{ij})$ is a natural replacement once the institution fixes its rest preferences.
+\begin{table}[t]\centering\caption{Wall-clock rest ($\rho=0$): student pairs with rest $<1$\,h and $<24$\,h, \% of $P$ from pairs with $\ge24$\,h rest, weekend pairs with $\delta\le2$.}\label{tab:wall}\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/walltime_table.tex}\end{table}
 
 \subsection{Threats to validity}
 The enrolments $n_e=100$ and the retakes are synthetic, and conflict weights are cohort-level. The study covers one department and one term. Wall-clock times are single-machine measurements. SA was tuned and evaluated on the $\rho=0$ instance only.

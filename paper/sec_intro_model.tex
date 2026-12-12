@@ -40,7 +40,7 @@ real institutional draft & no & no & yes\\\bottomrule
 &y_{ert}=0 && \forall e\in E^L,\,r\notin L.
 \end{align}
 
-\textbf{Objective.} The Carter penalty $P=\sum_{i<j}K_{ij}\,h(|t_i-t_j|)$, $h(\delta)=2^{5-\delta}$ for $1\le\delta\le5$, else $0$; we report $P/|U|$ with $|U|=400$. A secondary metric is empty reserved seats $W=\sum C_r y_{ert}-\sum n_e$. The linearization uses $z_{ijtd}\ge0$ with
+\textbf{Objective.} The Carter penalty $P=\sum_{i<j}K_{ij}\,h(|t_i-t_j|)$, $h(\delta)=2^{5-\delta}$ for $1\le\delta\le5$, else $0$; we report $P/|U|$ with $|U|=400$. Here $\delta=|t_i-t_j|$ is the \emph{ordinal period-index distance}, not elapsed time: Friday 15:30 and Monday 09:00 have $\delta=1$ (about 65\,h apart), as do 09:00 and 10:30 on the same day (30\,min of rest). We keep the standard Carter metric for comparability with the benchmarks and assess real rest separately with a wall-clock metric (Section~VI-I). A secondary metric is empty reserved seats $W=\sum C_r y_{ert}-\sum n_e$. The linearization uses $z_{ijtd}\ge0$ with
 \begin{equation}
 z_{ijtd}\ge x_{it}+x_{j,t-d}+x_{j,t+d}-1,
 \end{equation}

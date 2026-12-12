@@ -12,6 +12,19 @@ def test_lower_bound_matches_brute_force_small():
         assert cohort_lower_bound(n, T) <= brute
 
 
+def test_decomposition_sums_to_P():
+    from examopt.data import build_instance
+    from examopt.fair import cohort_decomposition
+    from examopt.greedy import greedy
+    from examopt.validator import validate
+    for rho in (0.0, 0.2):
+        inst = build_instance(rho, seed=1)
+        g = greedy(inst)
+        py, px = cohort_decomposition(inst, {e: t for e, (t, _) in g.items()})
+        assert sum(py) + px == validate(inst, g)["score"]["P"]
+        assert px >= 0
+
+
 def test_year4_bound_is_30():
     assert cohort_lower_bound(11, 36) == 30
 from examopt.greedy import greedy

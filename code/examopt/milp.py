@@ -1,4 +1,10 @@
-"""Period-assignment MILP (scipy.optimize.milp -> HiGHS) with exact room check and lazy no-good cuts.
+"""Period-assignment MILP (scipy.optimize.milp -> HiGHS) with exact room check and no-good cuts.
+
+Room feasibility is enforced by an OUTER LOOP, not a solver callback (highspy offers
+no lazy-constraint callback): solve -> room DP per period -> add no-good rows for
+failing period sets -> rebuild and re-solve (<= max_rounds). time_limit is a wall-clock
+budget for the whole loop (model build + every HiGHS call + oracle checks); each HiGHS
+call receives the remaining time.
 
 x[e,t] binary; clique constraints for conflicts; aggregated room-count/seat
 relaxations per period; proximity linearised as
