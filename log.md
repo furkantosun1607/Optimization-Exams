@@ -126,3 +126,10 @@
 
 ## [2026-12-12] query | Alttan alanlar (bitişik sınıf bağlaşımı) duyarlılık analizi gereksinimi eklendi
 - `wiki/project/akdeniz-exam-catalog.md` güncellendi: bitişik sınıflar ($y \leftrightarrow y-1$) arasında alttan alan ortak öğrencilerin seed'li üreteçle türetilmesi ve $\rho \in \{0\%, 5\%, 10\%, 20\%\}$ taramasıyla duyarlılık analizi yapılması temel deney ekseni olarak kaydedildi.
+
+## [2026-12-12] query | exam-opt uygulaması, deney çıktıları ve IEEE makale taslağı kaydı
+- Kardeş kod reposu `c:\Users\Furkan\Desktop\exam-opt` oluşturuldu (`git init`, 3 yerel commit; remote/push yok).
+- Modüller ve deneyler tamamlandı: DSATUR greedy, Kempe/oda-onarım tabanlı Simulated Annealing (SA) ve HiGHS tabanlı sıcak başlatmalı MILP (lazy no-good kesmeleriyle) Akdeniz CSE verisi ($\rho \in \{0, 5, 10, 20\}\%$) üzerinde koşuldu ve bağımsız validator ile doğrulandı.
+- Temel deney bulgusu: SA her $\rho$ değerinde en iyi sonucu verdi; MILP yalnız $\rho=0$ durumunda sıcak başlangıcı iyileştirebildi, $\rho>0$ örneklerinde 60 sn içinde başlangıçta kaldı ve yakınlık doğrusallaştırmasının zayıf LP gevşetmesi nedeniyle alt sınır 0'da kaldı.
+- IEEE makale taslağı oluşturuldu: `paper/paper.tex` (+ `sec_intro_model.tex`, `sec_method.tex`, `sec_results.tex`, `refs.tex`, `paper/figures/`, `paper/paper.pdf`, şu an 3 sayfa).
+- `index.md` güncellenerek `paper/paper.tex` eklendi.

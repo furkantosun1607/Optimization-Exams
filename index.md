@@ -59,6 +59,8 @@ Gerçek verinin mevcut olduğu kullanıcı tarafından bildirildi; bu oturumda d
 | [Araştırma Fikirleri ve Kararlar](wiki/project/research-ideas-and-decisions.md) | Onarım, adalet, yerel MILP, belirsizlik ve kabul edilen stres altında oda–periyot tasarrufu. | Hipotezler; 10 sayfaya uygun tek genişletme seçimi önerilir |
 | [Wiki Denetimi](wiki/project/wiki-audit.md) | İlk denetim ve yeni yönerge sonrası durum, düzeltmeler ve kontrol sonuçları. | Tarihsel bulgular ile güncel gereksinim bilgisi ayrıldı |
 | [Wiki Geliştirme Planı](wiki/project/wiki-improvement-plan.md) | İlk kapsam ve paylaşılan yönergeye uyum görevleri/kabul kontrolleri. | Çalışma kaydı |
+| [exam-opt Uygulama Planı](wiki/project/plans/2026-12-12-exam-opt-implementation-plan.md) | `exam-opt/` reposu için 8 görevlik TDD uygulama planı. | `writing-plans` (2026-12-12) |
+| [IEEE Makale Taslağı (`paper/paper.tex`)](paper/paper.tex) | 3 sayfalık IEEEtran taslağı + `paper/paper.pdf` + `paper/figures/` deney tabloları/grafikleri. | Uygulama & deney sonrası oluşturuldu (2026-12-12) |
 
 ### Teknik derinleştirme ve literatür referansları (İngilizce / ek)
 
