@@ -1,0 +1,242 @@
+{
+ "MAT 151": [
+  35,
+  [
+   "C208",
+   "D205",
+   "D206"
+  ]
+ ],
+ "CSE 203": [
+  35,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Ylab1"
+  ]
+ ],
+ "CSE 381": [
+  35,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 435": [
+  35,
+  [
+   "BB04",
+   "BZ01",
+   "Ylab2"
+  ]
+ ],
+ "FİZ 175": [
+  6,
+  [
+   "EnfLab1",
+   "EnfLab3",
+   "Ylab1"
+  ]
+ ],
+ "CSE 413": [
+  6,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "FİZ 173": [
+  0,
+  [
+   "EnfLab1",
+   "EnfLab3",
+   "Ylab1"
+  ]
+ ],
+ "CSE 409": [
+  0,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 181": [
+  11,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 105": [
+  17,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 101T": [
+  29,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 101L": [
+  23,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 221": [
+  21,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 425": [
+  21,
+  [
+   "EnfLab1",
+   "EnfLab3",
+   "Ylab1"
+  ]
+ ],
+ "CSE 201": [
+  2,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 213": [
+  28,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 351": [
+  28,
+  [
+   "EnfLab1",
+   "EnfLab3",
+   "Ylab1"
+  ]
+ ],
+ "CSE 211": [
+  14,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 377": [
+  25,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Ylab1"
+  ]
+ ],
+ "CSE 483": [
+  25,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 301": [
+  19,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 303": [
+  12,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 439": [
+  12,
+  [
+   "EnfLab1",
+   "EnfLab3",
+   "Ylab1"
+  ]
+ ],
+ "CSE 321": [
+  5,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 341": [
+  31,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 481": [
+  31,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Ylab1"
+  ]
+ ],
+ "CSE 427": [
+  15,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ],
+ "CSE 445": [
+  9,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 415": [
+  3,
+  [
+   "Cad",
+   "EnfLab1",
+   "EnfLab3"
+  ]
+ ],
+ "CSE 433": [
+  18,
+  [
+   "Amfi3",
+   "Amfi4",
+   "Cad"
+  ]
+ ]
+}

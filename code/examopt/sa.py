@@ -17,7 +17,7 @@ def _total(inst, per):
 
 def simulated_annealing(inst: Instance, start: dict, iters: int = 20000, seed: int = 0,
                         p0: float = 0.5, end_ratio: float = 1e-3,
-                        oracle: RoomOracle | None = None):
+                        oracle: RoomOracle | None = None, move_prob: float = 0.5):
     oracle = oracle or RoomOracle(inst)
     rng = np.random.default_rng(seed)
     w = weights(inst)
@@ -37,7 +37,7 @@ def simulated_annealing(inst: Instance, start: dict, iters: int = 20000, seed: i
 
     def propose():
         """Return (moved exams, new periods) for a feasible neighbour, or None."""
-        if rng.random() < 0.5:
+        if rng.random() < move_prob:
             e = E[rng.integers(len(E))]
             t = int(rng.integers(inst.n_periods))
             if t == per[e] or any(per[j] == t for j in w[e]):

@@ -1,0 +1,30 @@
+\section{Results and Discussion}
+\begin{table}[t]\centering\caption{Instances: conflict edges $|A|$ and density.}\label{tab:inst}\input{figures/instances_table.tex}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=.9\columnwidth]{figures/conflict_graph.pdf}\caption{Conflict graph at $\rho=0$ (139 edges, $\omega=12$); squares are electives.}\label{fig:graph}\end{figure}
+\begin{table}[t]\centering\caption{Feasible runs: mean/min $P/|U|$, same-day pairs (students), empty seats $W$, time (s).}\label{tab:res}\setlength{\tabcolsep}{3pt}\input{figures/results_table.tex}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/box_rho.pdf}\caption{Distribution of $P/|U|$ per retake rate and method.}\label{fig:box}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/sa_convergence.pdf}\caption{SA best-so-far penalty per seed at $\rho=0$; dashed: MILP incumbent.}\label{fig:sa}\end{figure}
+
+\subsection{Method comparison}
+Every Greedy, SA and MILP run returned a schedule accepted by the validator (16, 160 and 16 runs). SA was best for every $\rho$ (Table~\ref{tab:res}, Fig.~\ref{fig:box}) and lowered the greedy penalty by \SAgainZero\% at $\rho=0$ in under one second. Most of the gain came in the first tenth of a second (Fig.~\ref{fig:sa}). The MILP improved its warm start only at $\rho=0$ and returned the start unchanged on all 15 instances with $\rho>0$. Its dual bound and the LP bound were \MilpMaxBound{} everywhere, as Proposition~2 predicts. Optimality therefore cannot be certified for any method, so we report penalties instead of gaps.
+
+\subsection{Draft versus optimized timetable}
+\begin{figure*}[t]\centering\includegraphics[width=.8\textwidth]{figures/day_load.pdf}\caption{Exams per cohort and day: departmental draft (left) and best SA timetable (right).}\label{fig:day}\end{figure*}
+Fig.~\ref{fig:day} compares cohort load per day. The draft has \Draftsameday{} same-cohort same-day pairs and $P/|U|=\DraftPnorm$. The best SA timetable has \BestSAsameday{} such pairs and $P/|U|=\BestSAPnorm$. The draft also contains the elective-pool conflict CSE~341/CSE~409. Its other \DraftViol{}$-1$ violations are capacity violations that exist only under the uniform $n_e=100$ assumption, so the draft serves as a qualitative reference, not a strict competitor. Table~\ref{tab:best} lists the best timetable with rooms.
+
+\subsection{SA sensitivity and ablation}
+\begin{figure*}[t]\centering\includegraphics[width=.8\textwidth]{figures/sa_sensitivity.pdf}\caption{SA at $\rho=0$ (10 seeds): iteration budget, initial acceptance $p_0$, neighbourhood.}\label{fig:sens}\end{figure*}
+\begin{table}[t]\centering\caption{SA sensitivity ($\rho=0$): $P/|U|$, accepted and infeasible proposals (\%), time.}\label{tab:sa}\setlength{\tabcolsep}{3pt}\input{figures/sa_table.tex}\end{table}
+Table~\ref{tab:sa} and Fig.~\ref{fig:sens} show three effects. (i) Quality saturates at about 20\,000 iterations; 50\,000 adds nothing. (ii) $p_0=0.5$ is best: $p_0=0.2$ freezes too early, while $p_0=0.8$ wastes the budget at high temperature. (iii) The two neighbourhoods are complementary. Swap alone is worst because 72\% of its proposals are infeasible: two exams rarely fit each other's room set. The mix beats move alone. About a third of all proposals fail the conflict or room check, which shows how tight the room resource is.
+
+\subsection{Does more MILP time help?}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/milp_scaling.pdf}\caption{MILP incumbent and dual bound versus time limit ($\rho=0$).}\label{fig:milp}\end{figure}
+Raising the limit to \MilpMaxTL\,s (Fig.~\ref{fig:milp}) gives a best incumbent of $P/|U|=\MilpBestLong$, still worse than the SA mean, and the bound stays at zero. More time does not fix a weak relaxation. A stronger formulation, for example day-pattern variables or column generation, would be needed.
+
+\subsection{Retakes and binding resources}
+Retakes raise the edge count from 139 to about 200 (Table~\ref{tab:inst}) and the penalty of every method, yet feasibility is never lost. The binding resource is room capacity, with at most four exams and one lab-only exam per period, not the conflict graph: $\omega=12\ll36$.
+
+\subsection{Threats to validity}
+The enrolments $n_e=100$ and the retakes are synthetic, and conflict weights are cohort-level. The study covers one department and one term. Wall-clock times are single-machine measurements. SA was tuned and evaluated on the $\rho=0$ instance only.
+
+\begin{table}[t]\centering\caption{Best SA timetable ($\rho=0$).}\label{tab:best}\scriptsize\setlength{\tabcolsep}{2pt}\input{figures/best_schedule_table.tex}\end{table}

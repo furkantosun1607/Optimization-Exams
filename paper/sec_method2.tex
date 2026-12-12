@@ -1,0 +1,38 @@
+\section{Method}
+\subsection{Decomposition and exact room assignment}
+For a fixed period $t$ let $S_t=\{e:x_{et}=1\}$. Constraints (3)--(5) couple only exams in the same period, so the room problem splits into $|T|$ independent subproblems $\min\sum_{e\in S_t}\sum_r C_r y_{ert}$ subject to (3)--(5). Rooms with equal capacity and equal lab status are interchangeable; our 12 rooms form three types: (45, lab)$\times5$, (45, classroom)$\times5$, (40, amphitheatre)$\times2$. A room plan is therefore a count vector $v_e\in\mathbb{Z}^3_{\ge0}$ per exam.
+
+\textbf{Proposition 1.} A dynamic program over states $(i,a)$, where $i$ indexes the exams of $S_t$ and $a\in\{0..5\}\times\{0..5\}\times\{0..2\}$ the remaining rooms per type, returns a minimum-reserved-seat assignment or proves that none exists. \emph{Proof sketch.} Any feasible assignment maps to count vectors with $\sum_e v_e\le a^0$; conversely any such vectors can be realized by naming rooms of each type arbitrarily. Restricting each $v_e$ to \emph{minimal} covers (removing a room breaks capacity) loses no optimal solution because seats only add cost. The DP enumerates all minimal covers for each exam, so it is exact. There are at most $|S_t|\cdot 6\cdot6\cdot3$ states, i.e.\ at most 432 for $|S_t|\le4$. $\square$
+
+The outcome depends only on the set $S_t$ and is memoized. This replaced a name-level search and cut the SA running time by more than two orders of magnitude (62\,s to 0.2\,s for 800 iterations in our test suite). Two necessary conditions are checked before the DP: $\sum_{e\in S_t}m_e\le|R|$ and $\sum_{e\in S_t\cap E^L}m_e\le|L|$, where $m_e$ is the minimum room count of exam $e$. With $n_e=100$ we have $m_e=3$, so at most four exams and at most one lab-only exam fit in a period.
+
+\subsection{Greedy (DSATUR)}
+The next exam is the one with the most distinct periods among its scheduled neighbours (saturation), with ties broken by degree, size and index. It goes to the conflict-free, room-feasible period with the least added penalty. The cost is $O(|E|^2|T|)$ plus oracle calls. Failure would not prove infeasibility, but it never occurred.
+
+\subsection{Simulated annealing}
+\noindent\fbox{\parbox{.96\columnwidth}{\small
+\textbf{Algorithm 1} SA over feasible timetables\\
+1: $\pi\leftarrow$ greedy periods; $\pi^\star\leftarrow\pi$\\
+2: $\tau_0\leftarrow-\mathrm{median}(\Delta^+)/\ln p_0$ from 500 pilot moves\\
+3: \textbf{for} $k=1..N$: \textbf{with prob.} $q$ move one exam to a random period, \textbf{else} swap the periods of two exams\\
+4: \quad reject if a conflict arises or the room DP fails\\
+5: \quad $\Delta\leftarrow$ incremental change of $P$ over affected pairs\\
+6: \quad accept if $\Delta\le0$ or $u<e^{-\Delta/\tau}$; update $\pi^\star$\\
+7: \quad $\tau\leftarrow\alpha\tau$, $\alpha=(10^{-3})^{1/N}$\\
+8: \textbf{return} rooms$(\pi^\star)$}}
+
+\medskip
+Every visited state is feasible, so no penalty weights for infeasibility are needed. The incremental $\Delta$ is checked against a full recomputation at the end of every run (assertion in the code). The defaults are $q=0.5$, $p_0=0.5$ and $N=20\,000$; Section~VI-C studies all three.
+
+\subsection{MILP and the strength of its relaxation}
+The period model has \MilpVars{} variables (1080 binary) and \MilpCons{} constraints. Room feasibility enters through aggregated rows $\sum_e m_e x_{et}\le|R|$, the lab row and the seat row, and exactly through lazy no-good cuts $\sum_{e\in S}x_{et}\le|S|-1$. HiGHS~\cite{huangfu2018} solves with one thread and is warm-started with the greedy schedule.
+
+\textbf{Proposition 2.} The LP relaxation of the model has optimal value $0$ whenever $|T|\ge 3\max_Q|Q|$. \emph{Proof.} Set $x_{et}=1/|T|$ for all $e,t$. Assignment rows hold. Every clique row gives $|Q|/|T|\le1$, the room row gives $3\cdot30/36\le12$, and the lab and seat rows hold similarly. For every $z$-row, $x_{it}+x_{j,t-d}+x_{j,t+d}-1\le 3/36-1<0$, so $z=0$ is feasible and the objective is $0$. $\square$
+
+The uniform fractional point removes all proximity cost. Branching must therefore fix many variables before the bound moves, which explains the zero dual bounds in Section~VI. Clique rows strengthen the conflict part but not the proximity part.
+
+\subsection{Independent validation}
+The validator receives only the final exam$\to$(period, rooms) map. It recomputes missing exams, unknown or duplicate rooms, lab eligibility, capacity, conflicts and room clashes, then $P$, same-day pairs, $W$ and $M$. Tests cover hand-computed cases, such as Carter weights $[0,16,8,4,2,1,0]$, the known draft conflict, and capacity and lab violations.
+
+\section{Experimental Setup}
+Retake rates are $\rho\in\{0,5,10,20\}\%$, with five instance seeds per $\rho>0$ and one instance at $\rho=0$: 16 instances (Table~\ref{tab:inst}). SA runs $N=20\,000$ iterations with 10 seeds per instance. The MILP has a 60\,s limit, and the LP relaxation is solved separately. Additional experiments on the $\rho=0$ instance vary the SA budget, $p_0$ and the neighbourhood (10 seeds each) and the MILP limit (30--\MilpMaxTL\,s). All runs use one thread on an AMD Ryzen~5 5600H with 14\,GB RAM, Windows 11, Python 3.13.3, SciPy 1.15.3 and highspy. Every number is generated by \texttt{run\_experiments.py}, \texttt{run\_extra.py} and the asset scripts.
