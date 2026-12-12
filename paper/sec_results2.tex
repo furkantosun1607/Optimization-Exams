@@ -24,6 +24,11 @@ Raising the limit to \MilpMaxTL\,s (Fig.~\ref{fig:milp}) gives a best incumbent 
 \subsection{Retakes and binding resources}
 Retakes raise the edge count from 139 to about 200 (Table~\ref{tab:inst}) and the penalty of every method, yet feasibility is never lost. The binding resource is room capacity, with at most four exams and one lab-only exam per period, not the conflict graph: $\omega=12\ll36$.
 
+\subsection{Who carries the stress? Cohort-level fairness}
+\begin{figure*}[t]\centering\includegraphics[width=.8\textwidth]{figures/fairness.pdf}\caption{Per-cohort proximity penalty $P_y$ (per student) and mean gap between a cohort's exams, $\rho=0$.}\label{fig:fair}\end{figure*}
+\begin{table}[t]\centering\caption{Cohort load ($\rho=0$): maximum exams per day, minimum period gap, back-to-back pairs (b2b), mean day gap and cohort penalty $P_y$.}\label{tab:fair}\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/fairness_table.tex}\end{table}
+The objective $P$ sums stress over all students, so it can hide how the stress is shared out. Table~\ref{tab:fair} and Fig.~\ref{fig:fair} break $P$ down by cohort. In every schedule the fourth-year cohort carries most of the penalty. It has 11 exams, and 8 of them are electives that conflict with each other, in only 9 days, so some same-day pairs are unavoidable. The draft gives this cohort $P_4=\DraftworstCohort$ and contains \DraftbackTotal{} back-to-back pair. The best SA timetable cuts the worst cohort to $P_{\SAworstYear}=\SAworstCohort$ and has \SAbackTotal{} back-to-back pairs. The decomposition also shows a trade-off. SA lowers the total partly by moving stress onto year~3: its $P_3$ is higher than Greedy's, even though its overall $P$ is lower. Minimizing the sum does not mean minimizing the maximum. A minimax objective $\min\max_y P_y$, or a constraint $P_y\le\varepsilon$, is a natural extension.
+
 \subsection{Threats to validity}
 The enrolments $n_e=100$ and the retakes are synthetic, and conflict weights are cohort-level. The study covers one department and one term. Wall-clock times are single-machine measurements. SA was tuned and evaluated on the $\rho=0$ instance only.
 

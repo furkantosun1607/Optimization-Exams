@@ -4,7 +4,25 @@ Each semester the department builds its final-exam timetable by hand. The Fall 2
 Our contributions are: (i) a model of the departmental problem that states every institutional assumption; (ii) three methods chosen for the structure of the model, all evaluated by one independent validator; (iii) a sensitivity study over cross-year retake rates and a critical analysis of the optimality evidence each method gives.
 
 \section{Related Work}
-Carter et al.~\cite{carter1996} introduced the Toronto benchmarks and the proximity cost $2^{5-\delta}$ used here. Qu et al.~\cite{qu2009} survey exam timetabling; constructive graph-coloring heuristics such as DSATUR~\cite{brelaz1979} are standard initializers. The ITC-2007 examination track~\cite{mccollum2010} added rooms and soft constraints; simulated annealing~\cite{kirkpatrick1983} variants are among its strongest methods~\cite{battistutta2017}. Linearized proximity costs give weak LP relaxations~\cite{qu2009}, which motivates hybrid methods. Unlike ITC-2007 we allow an exam to be split over several rooms and forbid room sharing, matching departmental practice.
+\textbf{Benchmarks and objectives.} Carter et al.~\cite{carter1996} introduced the uncapacitated Toronto benchmarks and the proximity cost $2^{5-\delta}$ that we use. The cost is normalized by the number of students, so total stress becomes one scalar. The ITC-2007 examination track~\cite{mccollum2010} added rooms, period and room hard constraints, and weighted soft constraints such as two-in-a-row and two-in-a-day. In ITC-2007 each exam occupies exactly one room, and compatible exams may share it.
+
+\textbf{Constructive and local search methods.} Exam timetabling generalizes graph coloring. Saturation-based ordering (DSATUR~\cite{brelaz1979}) and largest-degree rules are the standard constructive methods and the usual initializers for local search~\cite{qu2009}. Among metaheuristics, simulated annealing~\cite{kirkpatrick1983} is among the strongest single-stage methods on ITC-2007 once its parameters are tuned~\cite{battistutta2017}. The winning ITC-2007 exam solver also combined construction with local search~\cite{muller2009}.
+
+\textbf{Exact methods.} MILP and constraint models give optimality certificates on small or uncapacitated instances. Qu et al.~\cite{qu2009} note that linearized proximity costs relax poorly, which is why exact methods mostly serve as subroutines in hybrids. We make this weakness precise for our model (Proposition~2) and measure it.
+
+\textbf{Positioning.} Table~\ref{tab:pos} contrasts our setting with the two standard benchmarks. Departmental practice differs from ITC-2007 in two ways: large exams must be \emph{split} across rooms, and rooms are never shared. Room feasibility then becomes a per-period packing subproblem, which we solve exactly.
+
+\begin{table}[t]\centering\caption{Problem features: this work vs.\ standard benchmarks.}\label{tab:pos}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}\toprule
+feature & Toronto~\cite{carter1996} & ITC-2007~\cite{mccollum2010} & this work\\\midrule
+room capacities & no & yes & yes\\
+exam split over rooms & -- & no & yes\\
+room sharing & -- & allowed & forbidden\\
+room type restriction & no & yes & labs\\
+conflicts from & enrolments & enrolments & curricular rules\\
+proximity cost & $2^{5-\delta}$ & weighted & $2^{5-\delta}$\\
+real institutional draft & no & no & yes\\\bottomrule
+\end{tabular}\end{table}
 
 \section{Problem Formulation}
 \textbf{Data.} $E$ exams ($|E|=30$), $R$ rooms ($|R|=12$; effective exam capacity $C_r=45$ for classrooms and labs, $40$ for amphitheatres; 530 seats per period), $T$ periods ($|T|=36$, four per day). $n_e$ is the enrolment of exam $e$; we assume $n_e=100$ (one cohort) for all exams, so every exam needs at least three rooms. $L\subset R$ are the five computer labs; $E^L$ are lab-only exams. $K_{ij}$ is the number of students shared by exams $i<j$.

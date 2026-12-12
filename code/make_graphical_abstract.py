@@ -35,7 +35,10 @@ for i, v in enumerate([g, s, m]):
     a.text(i, v, f"{v:.1f}", ha="center", va="bottom", fontsize=9)
 a.set_title("4  Finding (rho = 0)", fontweight="bold", loc="left")
 a.set_ylabel("P / |U|  (lower is better)")
-a.text(0.02, -0.28, f"MILP bound = {b:.0f} (weak LP)\ndraft: {int(d.n_viol)} violations incl. 1 real conflict",
+em = RES / "extra_milp.csv"
+ml = pd.read_csv(em).P.min() / 400 if em.exists() else m
+a.text(0.02, -0.34, f"MILP bound = {b:.0f} (LP provably 0); 240 s MILP: {ml:.1f}\n"
+       f"draft: 1 real elective conflict; SA: 0 back-to-back",
        transform=a.transAxes, fontsize=8)
 fig.suptitle("Exam room-date-time-slot optimization, Akdeniz CSE Fall 2026", fontweight="bold")
 fig.tight_layout()
