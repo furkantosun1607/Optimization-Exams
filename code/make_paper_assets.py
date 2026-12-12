@@ -55,6 +55,15 @@ milp = df[df.method == "MILP"]
     f"\\newcommand{{\\MilpVars}}{{{int(milp.n_vars.iloc[0])}}}\n"
     f"\\newcommand{{\\MilpCons}}{{{int(milp.n_cons.iloc[0])}}}\n"
     f"\\newcommand{{\\MilpMaxBound}}{{{milp.bound.max():.1f}}}\n"
+    f"\\newcommand{{\\MilpVarsMin}}{{{int(milp.n_vars.min())}}}\n"
+    f"\\newcommand{{\\MilpVarsMax}}{{{int(milp.n_vars.max())}}}\n"
+    f"\\newcommand{{\\MilpConsMin}}{{{int(milp.n_cons.min())}}}\n"
+    f"\\newcommand{{\\MilpConsMax}}{{{int(milp.n_cons.max())}}}\n"
+    f"\\newcommand{{\\MilpTmin}}{{{milp.time.min():.1f}}}\n"
+    f"\\newcommand{{\\MilpTmax}}{{{milp.time.max():.1f}}}\n"
+    f"\\newcommand{{\\MilpTmean}}{{{milp.time.mean():.1f}}}\n"
+    f"\\newcommand{{\\SATmean}}{{{f[f.method=='SA'].time.mean():.2f}}}\n"
+    f"\\newcommand{{\\SATmax}}{{{f[f.method=='SA'].time.max():.1f}}}\n"
     f"\\newcommand{{\\SAgainZero}}{{{100*(1-f[(f.method=='SA')&(f.rho==0)].P.mean()/f[(f.method=='Greedy')&(f.rho==0)].P.iloc[0]):.1f}}}\n",
     encoding="utf-8")
 print("assets written to", OUT)
